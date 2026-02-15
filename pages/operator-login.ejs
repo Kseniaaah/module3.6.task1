@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title><%= title %></title>
+        <link rel="stylesheet" href="/css/styles.css" />
+    </head>
+    <body>
+        <main class="page page-login">
+            <section class="card card-login">
+                <h1 class="title">Вход оператора</h1>
+
+                <form class="form" method="post" action="/operator/login">
+                    <label class="label" for="email">Email</label>
+                    <input id="email" name="email" class="input" type="email" required />
+
+                    <label class="label" for="password">Пароль</label>
+                    <input id="password" name="password" class="input" type="password" required />
+
+                    <% if (error) { %>
+                        <p class="message message-error"><%= error %></p>
+                    <% } %>
+
+                    <button class="button button-primary" type="submit">Войти</button>
+                </form>
+
+                <p class="link-row">
+                    <a class="operator-link" href="/">Вернуться к форме</a>
+                </p>
+            </section>
+        </main>
+    </body>
+</html>

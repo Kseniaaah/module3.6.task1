@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title><%= title %></title>
+        <link rel="stylesheet" href="/css/styles.css" />
+    </head>
+    <body>
+        <main class="page page-table">
+            <section class="card card-table">
+                <div class="table-header">
+                    <div>
+                        <h1 class="title">Заявки</h1>
+                        <p class="subtitle">Оператор: <%= operatorEmail %></p>
+                    </div>
+                    <form method="post" action="/operator/logout">
+                        <button class="button button-ghost" type="submit">Выйти</button>
+                    </form>
+                </div>
+
+                <form id="filterForm" method="get" action="/operator/requests" class="controls">
+                    <div class="control">
+                        <label class="label" for="search">Поиск</label>
+                        <input id="search" name="search" class="input" type="search" value="<%= search %>" />
+                    </div>
+
+                    <div class="control">
+                        <label class="label" for="sortBy">Сортировка</label>
+                        <select id="sortBy" name="sortBy" class="input">
+                            <option value="createdAt" <%= sortBy === "createdAt" ? "selected" : "" %>>Сначала новые</option>
+                            <option value="fullName" <%= sortBy === "fullName" ? "selected" : "" %>>ФИО А-Я</option>
+                        </select>
+                    </div>
+                    <input id="filterPage" type="hidden" name="page" value="1" />
+                </form>
+
+                <% if (error) { %>
+                    <p class="message message-error"><%= error %></p>
+                <% } %>
+
+                <div class="table-wrapper">
+                    <table class="requests-table">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>ФИО</th>
+                                <th>Телефон</th>
+                                <th>Проблема</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (!items.length) { %>
+                                <tr>
+                                    <td colspan="4" class="table-empty">Заявки не найдены</td>
+                                </tr>
+                            <% } else { %>
+                                <% items.forEach((item) => { %>
+                                    <tr>
+                                        <td><%= new Date(item.createdAt).toLocaleString("ru-RU") %></td>
+                                        <td><%= item.fullName %></td>
+                                        <td><%= item.phone %></td>
+                                        <td><%= item.problem || "-" %></td>
+                                    </tr>
+                                <% }) %>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <p class="meta-text">Всего заявок: <%= total %></p>
+
+                    <form method="get" action="/operator/requests" class="pagination">
+                        <input type="hidden" name="search" value="<%= search %>" />
+                        <input type="hidden" name="sortBy" value="<%= sortBy %>" />
+
+                        <button class="button button-ghost" type="submit" name="page" value="<%= page - 1 %>" <%= page <= 1 ? "disabled" : "" %>>Назад</button>
+
+                        <span class="page-info"><%= page %> / <%= pages %></span>
+
+                        <button class="button button-ghost" type="submit" name="page" value="<%= page + 1 %>" <%= page >= pages ? "disabled" : "" %>>Вперед</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+        <script src="/js/operator-requests.js"></script>
+    </body>
+</html>
